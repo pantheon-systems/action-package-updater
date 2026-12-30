@@ -47,7 +47,7 @@ main() {
     local PR_TITLE="${PR_TITLE_BASE} to ${LATEST_TAG}"
 
     LIST_OF_PRS="$(gh pr list -R "${THIS_REPO}" \
-      -l dependencies --json title,closed,number | jq -c)"
+      -l dependencies --state all --limit 1000 --json title,closed,number | jq -c)"
 
     local NUMBER_TO_CLOSE_LATER=""
     for PR in $(jq -c '.[]' <<<"${LIST_OF_PRS}"); do
